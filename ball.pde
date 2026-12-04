@@ -1,26 +1,23 @@
 class Ball {
-
-  float x;
-  float y;
-  float speed;
-  float radius;
+  float x, y, speed, radius;
 
   Ball() {
+    radius = 32;
+    reset();
+  }
+
+  void reset() {
     x = 100;
-    y = 300;
-    speed = 3;
-    radius = 20;
+    y = height/2;
+    speed = 4;
   }
 
   void move() {
-
-    x = x + speed;
-
-    if (x >= width - radius) {
-      x = width - radius;
+    x += speed;
+    if (x >= width-radius) {
+      x = width-radius;
       speed = -speed;
     }
-
     if (x <= radius) {
       x = radius;
       speed = -speed;
@@ -28,10 +25,14 @@ class Ball {
   }
 
   void display() {
-
-    fill(0, 150, 255);
     noStroke();
+    fill(0, 150, 255, 55);
+    ellipse(x, y, radius*3, radius*3);
+    fill(0, 150, 255);
+    ellipse(x, y, radius*2, radius*2);
+  }
 
-    ellipse(x, y, radius * 2, radius * 2);
+  boolean contains(float px, float py) {
+    return dist(px, py, x, y) <= radius;
   }
 }
